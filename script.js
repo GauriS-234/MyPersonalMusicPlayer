@@ -1,16 +1,18 @@
 // Song list
-let songs = [
-    { title: 'Let me Love You', file: 'songs/1.mp3', cover: 'covers/1.jpeg', duration: '3:20' },
-    { title: 'Shape of You', file: 'songs/2.mp3', cover: 'covers/2.jpeg', duration: '3:37' },
-    { title: 'Unforgettable', file: 'songs/3.mp3', cover: 'covers/3.jpg', duration: '3:54' },
-    { title: 'Saiyaara', file: 'songs/4.mp3', cover: 'covers/4.jpg', duration: '5:07' },
-    { title: 'Lean On', file: 'songs/5.mp3', cover: 'covers/5.jpg', duration: '2:56' },
-    { title: 'Valentine', file: 'songs/6.mp3', cover: 'covers/6.jpeg', duration: '3:16' },
-    { title: 'Shiver', file: 'songs/7.mp3', cover: 'covers/7.jpeg', duration: '5:04' },
-    { title: 'Heartless', file: 'songs/8.mp3', cover: 'covers/8.jpeg', duration: '3:21' },
-    { title: 'Circles', file: 'songs/9.mp3', cover: 'covers/9.jpeg', duration: '3:35' },
-    { title: 'Gold', file: 'songs/10.mp3', cover: 'covers/10.jpeg', duration: '4:19' }
-];
+let songs = [];
+
+// Fetch songs dynamically from JSON file
+fetch('songs.json')
+    .then(response => response.json())
+    .then(data => {
+        songs = data;
+        initPlayer();
+        loadPlaylist();
+        loadFavorites();
+        loadRecentlyPlayed();
+    })
+    .catch(error => console.error("Error loading songs:", error));
+
 
 // Variables
 let audio = new Audio();
@@ -41,12 +43,14 @@ function loadPlaylist() {
         div.classList.add('song-item');
         div.innerHTML = `
             <img src="${song.cover}" alt="${song.title}">
-            <p>${song.title}</p>
+            <p><b>${song.title}</b></p>
+            <small>${song.artist}</small><br>
             <small>${song.duration}</small>
             <button class="fav-btn" onclick="toggleFavorite(${index}, event)">
                 <i class="fa ${favorites.includes(index) ? 'fa-heart' : 'fa-heart-o'}"></i>
             </button>
-        `;
+`;
+
         div.onclick = (e) => {
             if (!e.target.closest('.fav-btn')) playSong(index);
         };
@@ -58,6 +62,7 @@ function loadPlaylist() {
 function playSong(index) {
     currentIndex = index;
     audio.src = songs[index].file;
+    nowPlayingTitle.textContent = `${songs[index].title} - ${songs[index].artist}`;
     nowPlayingTitle.textContent = songs[index].title;
     nowPlayingCover.src = songs[index].cover;
     audio.play();
@@ -227,7 +232,14 @@ function initPlayer() {
     });
 }
 
-initPlayer();
-loadPlaylist();
-loadFavorites();
-loadRecentlyPlayed();
+// Visitor Counter
+let visits = localStorage.getItem('visits') || 0;
+visits++;
+localStorage.setItem('visits', visits);
+document.body.insertAdjacentHTML(
+    'beforeend', 
+    `<p style="text-align:center; padding:10px; color:#aaa;">Visitor Count: ${visits}</p>`
+);
+
+
+

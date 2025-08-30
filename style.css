@@ -135,3 +135,37 @@ footer {
     align-items: center;
     margin-top: 5px;
 }
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    aside {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #333;
+    }
+    main {
+        width: 100%;
+    }
+    .playlist {
+        justify-content: center;
+    }
+    footer {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+    }
+}
+.visitor-counter {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    padding: 8px 12px;
+    background: rgba(0,0,0,0.6);
+    color: #ccc;
+    font-size: 14px;
+    border-radius: 8px 0 0 0;
+}
+

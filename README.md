@@ -1,6 +1,25 @@
-# Personalized_Music_Player
-This is a personalized music player project made using pure HTML, CSS, and JavaScript.
+# ⭐Personal Beats⭐ 
 
-## Thoughts
-This was a fun project which I plan on to keep improving in terms of design and functionality (and better songs ofcourse!). This project really helped
-me in improving various concepts of CSS as well as JS in a practical manner.
+A simple yet interactive **music player** built using **HTML, CSS, and JavaScript**.  
+This project allows users to **play, pause, skip, favorite, and view recently played songs** — all within a clean and responsive UI.  
+
+
+
+## ✨ Features  
+- 🎶 Play, pause, and skip songs  
+- 🖼️ Dynamic song details (cover, title, artist, duration)  
+- ❤️ Add/remove songs to **Favorites**  
+- ⏮️ **Recently Played** section  
+- 🔢 Visitor counter using `localStorage` (bonus feature)  
+- 📂 Dynamic song loading (optionally from `songs.json`)  
+- 🎨 Fully responsive design with custom CSS  
+
+
+
+## 🛠️ Tech Stack  
+- **HTML5** – structure  
+- **CSS3** – styling & responsiveness  
+- **JavaScript (ES6)** – interactivity & logic  
+- **LocalStorage** – storing favorites, recently played, and visits  
+
+
